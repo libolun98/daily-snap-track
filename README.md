@@ -59,6 +59,67 @@ This project is built with:
 - React
 - shadcn-ui
 - Tailwind CSS
+- Supabase (backend and edge functions)
+- Resend (inbound email processing)
+
+## Supabase Edge Functions
+
+This project uses Supabase Edge Functions for server-side logic. Edge functions are written in TypeScript/Deno and run on Supabase's infrastructure.
+
+### Prerequisites
+
+1. Install the Supabase CLI:
+   ```sh
+   # macOS
+   brew install supabase/tap/supabase
+   
+   # Or using npm
+   npm install -g supabase
+   ```
+
+2. Login to Supabase:
+   ```sh
+   supabase login
+   ```
+
+3. Link your project (if not already linked):
+   ```sh
+   cd supabase
+   supabase link --project-ref <your-project-ref>
+   ```
+
+### Creating a New Supabase Edge Function
+   ```sh
+   cd supabase
+   supabase functions new <function-name>
+   ```
+   
+   This creates a new directory at `supabase/functions/<function-name>/` with an `index.ts` file.
+
+## Environment Variables
+
+The following environment variables are required for the email-to-journal feature:
+
+- `RESEND_API_KEY`: Your Resend API key for accessing the Resend API
+- `RESEND_WEBHOOK_SECRET`: The webhook secret from Resend for verifying webhook signatures
+- `SUPABASE_URL`: Your Supabase project URL
+- `SUPABASE_SERVICE_ROLE_KEY`: Your Supabase service role key (for server-side operations)
+
+These should be set in your Supabase Edge Function environment variables via the Supabase Dashboard or CLI.
+
+## Testing
+
+To run tests for the email webhook handler:
+
+```sh
+# Navigate to the supabase directory
+cd supabase
+
+# Run the tests (requires network access to download dependencies)
+deno task test
+```
+
+The test file (`supabase/functions/receiving-journal-email/index.test.ts`) uses a testable version of the handler that accepts mocked dependencies, making it easy to test without requiring actual Resend or Supabase connections.
 
 ## How can I deploy this project?
 

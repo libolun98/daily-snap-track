@@ -1,0 +1,6 @@
+{
+  "importMap": "./functions/import_map.json",
+  "tasks": {
+    "test": "deno test --import-map=./functions/import_map.json --allow-env --allow-net --allow-read ./functions"
+  }
+}

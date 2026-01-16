@@ -2,3 +2,6 @@ project_id = "kmgkcskorylkxkdwlzak"
 
 [functions.journal-chat]
 verify_jwt = false
+
+[functions.email-webhook]
+verify_jwt = false
